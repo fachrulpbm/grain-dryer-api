@@ -27,6 +27,9 @@ class DryingProcess extends Model
         'avg_estimasi_durasi',
         'status',
         'catatan',
+        'notif_target_sent',
+        'notif_15m_sent',
+        'notif_5m_sent',
         // 'lokasi',               // <-- tidak ada lagi di drying_process (lokasi ada di bed_dryers)
     ];
 

@@ -1,0 +1,14 @@
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/.phpunit.cache
+.phpunit.result.cache
+.env.backup
+.env.production
+auth.json
+npm-debug.log
+/.idea
+/.vscode

@@ -281,6 +281,16 @@ public function receivePrediction(Request $request)
 
         // ==============================================================================
 
+        // Siarkan ulang agar estimasi baru langsung tampil di aplikasi
+        try {
+            $rt = app(RealtimeDataController::class);
+            $req = new Request(['dryer_id' => $dryingProcess->dryer_id]);
+            event(new \App\Events\RealtimeDataUpdated($dryingProcess->dryer_id, $rt->index($req)->getData(true)));
+            event(new \App\Events\DashboardUpdated($dryingProcess->dryer_id, $rt->dashboardData($req)->getData(true)));
+        } catch (\Throwable $e) {
+            Log::warning('Broadcast setelah prediksi gagal: ' . $e->getMessage());
+        }
+
         return response()->json([
             'message'            => 'Prediction data received and stored successfully',
             'process_id'         => $dryingProcess->process_id,
